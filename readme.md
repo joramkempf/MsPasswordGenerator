@@ -3,5 +3,5 @@ Generates Microsoft-style passwords according to the scheme: one upper case lett
 
 
 ## Build and run from source
-docker build . -t mspasswordgenerator\n
+docker build . -t mspasswordgenerator <br />
 docker run -p 5000:5000 mspasswordgenerator

@@ -1,0 +1,6 @@
+services:
+    mspasswordgenerator:
+        ports:
+            - 5000:5000
+        image: ghcr.io/joramkempf/mspasswordgenerator:latest
+        restart: always

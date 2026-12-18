@@ -1,8 +1,19 @@
-FROM python:3.15.0a3-alpine
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
-COPY . .
-RUN pip install -r requirements.txt
 
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-CMD ["python3", "main.py", "--port=5000"]
+COPY app.py .
+COPY static/ static/
+
+RUN useradd -r -u 10001 appuser
+USER appuser
+
+EXPOSE 5000
+
+CMD ["gunicorn", "-b", "0.0.0.0:5000", "-w", "2", "--access-logfile", "-", "app:app"]
